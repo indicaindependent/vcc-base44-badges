@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCC Badges: your Base44 badges on your GitHub profile</title>
+<meta name="description" content="Paste your Base44 profile link, get a badge card for your GitHub profile. Runs in your browser. VCC-003.">
+<style>
+:root{--bg:#0B1015;--panel:#131A21;--line:#2C3A46;--text:#E9EFF5;--sub:#A9B6C2;--accent:#4ADE80;--on-accent:#0B1015;--amber:#F5A524;--err:#FF7A7A;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#F6FAF7;--panel:#FFFFFF;--line:#9FB3A7;--text:#0B1015;--sub:#3D4751;--accent:#15803D;--on-accent:#FFFFFF;--amber:#8A4B00;--err:#B42318;color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+.k{font:700 14px/1 Consolas,"DejaVu Sans Mono",Menlo,monospace;letter-spacing:.16em;color:var(--accent)}
+h1{font-size:44px;line-height:1.1;margin:12px 0 8px}
+p.lead{font-size:21px;color:var(--sub);margin:0 0 28px;max-width:720px}
+form{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:16px}
+label{font-weight:700;display:block;margin-bottom:6px}
+input[type=text]{width:100%;font:inherit;padding:12px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--text)}
+input[type=text]:focus,select:focus,button:focus,a:focus{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.row>div{flex:1 1 180px}
+select{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--text)}
+.checks{display:flex;flex-wrap:wrap;gap:22px}
+.checks label{font-weight:400;display:flex;gap:8px;align-items:center;margin:0}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+button,.btn{font:700 18px/1 inherit;font-family:inherit;padding:14px 20px;border-radius:10px;border:2px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--text)}
+#status{min-height:28px;font-weight:700}
+#status.err{color:var(--err)}
+#out{display:none;margin-top:28px;gap:18px}
+.preview{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:16px}
+.preview h2{font-size:18px;margin:0 0 10px;color:var(--sub)}
+.preview img{width:100%;height:auto;display:block}
+pre{white-space:pre-wrap;word-break:break-all;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:14px;font:15px/1.5 Consolas,"DejaVu Sans Mono",Menlo,monospace;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+ol{padding-left:22px}
+footer{margin-top:48px;color:var(--sub);font-size:16px;border-top:2px solid var(--line);padding-top:18px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<div class="k">VCC-003 . VCC BADGES</div>
+<h1>Your Base44 badges, on your GitHub profile</h1>
+<p class="lead">Paste your Base44 profile link and get a badge card that matches GitHub's dark and light themes. It runs in your browser: no login, no server, nothing stored.</p>
+
+<form id="f" novalidate>
+  <div>
+    <label for="profile">Your Base44 profile link</label>
+    <input id="profile" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://app.base44.com/@yourname" required>
+  </div>
+  <div class="row">
+    <div><label for="style">Style</label><select id="style"><option value="vcc">VCC</option><option value="classic">Classic</option></select></div>
+    <div><label for="theme">Themes</label><select id="theme"><option value="both">Dark and light</option><option value="dark">Dark only</option><option value="light">Light only</option></select></div>
+    <div><label for="cols">Badges per row</label><select id="cols"><option>2</option><option selected>3</option><option>4</option></select></div>
+  </div>
+  <div>
+    <label for="name">Name on the card (optional)</label>
+    <input id="name" type="text" autocomplete="off" placeholder="Leave empty to use your Base44 display name">
+  </div>
+  <div class="checks">
+    <label><input id="milestones" type="checkbox"> Add my milestones</label>
+    <label><input id="dates" type="checkbox" checked> Show when each badge was earned</label>
+  </div>
+  <div><button type="submit">Make my card</button></div>
+  <div id="status" role="status" aria-live="polite"></div>
+</form>
+
+<section id="out" aria-label="Your card">
+  <div id="previews" class="row"></div>
+  <div class="preview">
+    <h2>Paste this into your profile README</h2>
+    <pre id="snip"></pre>
+  </div>
+  <div class="actions" id="dl"></div>
+  <div class="preview">
+    <h2>Put it on your profile</h2>
+    <ol>
+      <li>Download the SVG file or files and the snippet.</li>
+      <li>Open your profile repository on GitHub (the one named after your username) and upload the SVG files next to <code>README.md</code>.</li>
+      <li>Paste the snippet into <code>README.md</code> where you want the card, and commit.</li>
+      <li>When you earn a new badge, make the card again and replace the files.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+VCC Badges 2.0.0 . <a href="https://github.com/indicaindependent/vcc-base44-badges">Source and command-line version</a> . MIT . A VCC release.<br>
+Not affiliated with Base44. It reads only the public profile data your Base44 profile page already shows.
+</footer>
+</main>
+<script src="vcc-badges.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const urls = [];
+function download(name, text, type) {
+  const u = URL.createObjectURL(new Blob([text], {type})); urls.push(u);
+  const a = document.createElement("a"); a.href = u; a.download = name; a.className = "btn ghost"; a.textContent = "Download " + name;
+  return a;
+}
+$("f").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const st = $("status"); st.className = ""; $("out").style.display = "none";
+  urls.splice(0).forEach((u) => URL.revokeObjectURL(u));
+  const slug = slugFrom($("profile").value || "");
+  if (!slug) { st.className = "err"; st.textContent = "That doesn't look like a Base44 profile link. It should look like https://app.base44.com/@yourname"; return; }
+  st.textContent = "Reading @" + slug + "...";
+  let p;
+  try {
+    const r = await fetch(API + encodeURIComponent(slug) + "?track_view=false", {headers: {Accept: "application/json"}});
+    if (!r.ok) throw new Error(r.status === 404 ? "No public Base44 profile called @" + slug + "." : "Base44 answered " + r.status + ".");
+    p = await r.json();
+  } catch (e) { st.className = "err"; st.textContent = "Couldn't read the profile. " + (e.message || ""); return; }
+  const style = $("style").value, theme = $("theme").value, cols = +$("cols").value;
+  const title = $("name").value.trim() || null, both = theme === "both";
+  const ths = both ? ["dark", "light"] : [theme];
+  const pv = $("previews"); pv.textContent = ""; const dl = $("dl"); dl.textContent = "";
+  for (const th of ths) {
+    const svg = card(p, style === "classic" ? th : "vcc-" + th, cols, $("dates").checked, title, $("milestones").checked);
+    const fn = both ? "base44-badges-" + th + ".svg" : "base44-badges.svg";
+    const box = document.createElement("div"); box.className = "preview";
+    const h = document.createElement("h2"); h.textContent = th === "dark" ? "Dark theme" : "Light theme";
+    const img = document.createElement("img"); img.alt = "Preview of your " + th + " card"; img.src = URL.createObjectURL(new Blob([svg], {type: "image/svg+xml"})); urls.push(img.src);
+    box.append(h, img); pv.append(box); dl.append(download(fn, svg, "image/svg+xml"));
+  }
+  const alt = "Base44 badges earned by " + (title || p.display_name || slug);
+  const sn = snippet(slug, alt, both); $("snip").textContent = sn;
+  dl.append(download("README-snippet.md", sn, "text/markdown"));
+  st.textContent = "@" + slug + ": " + (p.badges || []).length + " badges. Your card is ready.";
+  $("out").style.display = "grid";
+});
+</script>
+</body>
+</html>

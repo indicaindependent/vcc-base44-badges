@@ -1,21 +1,27 @@
 #!/usr/bin/env python3
-"""base44-github-badges: turn a public Base44 profile into a GitHub profile badge card.
+"""VCC Badges (VCC-003): turn a public Base44 profile into a GitHub profile badge card.
+
+A VCC release, forked from base44-github-badges 1.0. Not affiliated with Base44.
 
     python3 b44badges.py https://app.base44.com/@yourname
 
 Writes base44-badges.svg (the card) and README-snippet.md (paste it into your profile README).
 Standard library only. Reads only the public profile data that the profile page itself shows. MIT.
 """
+VERSION = "2.0.0"
 import argparse, json, re, sys, urllib.request, urllib.parse
 from datetime import datetime, timezone
 from xml.sax.saxutils import escape
 
 API = "https://app.base44.com/api/reputation/profile/{slug}?track_view=false"
-UA = "Mozilla/5.0 (compatible; base44-github-badges/1.0; +https://github.com/indicaindependent/base44-github-badges)"
+UA = "Mozilla/5.0 (compatible; vcc-base44-badges/" + VERSION + "; +https://github.com/indicaindependent/vcc-base44-badges)"
 
 THEMES = {
     "dark":  dict(bg="#121212", panel="#1A1A1A", line="#3A3A3A", text="#F2F2F2", sub="#A3A3A3", accent="#FF6A00", tierbg="#1F3A28", tierline="#568F63", tiertext="#CDE8D3", ltd="#C084FC"),
     "light": dict(bg="#FFFFFF", panel="#F6F6F4", line="#D6D3CE", text="#1A1A1A", sub="#5C5C5C", accent="#E05A00", tierbg="#E6F2E9", tierline="#3F7A4E", tiertext="#1F4A2B", ltd="#7E22CE"),
+    # VCC style: the VCC hub palette. Ground #0B1015, VCC green, amber kept for limited editions.
+    "vcc-dark":  dict(bg="#0B1015", panel="#131A21", line="#2C3A46", text="#E9EFF5", sub="#A9B6C2", accent="#4ADE80", tierbg="#123322", tierline="#2C8A55", tiertext="#D7EEDF", ltd="#F5A524"),
+    "vcc-light": dict(bg="#F6FAF7", panel="#FFFFFF", line="#C9D6CE", text="#0B1015", sub="#3D4751", accent="#15803D", tierbg="#D7EEDF", tierline="#4FAF74", tiertext="#123322", ltd="#8A4B00"),
 }
 
 # Line icons on a 24x24 grid, drawn with the accent colour. Unknown badges get the hexagon.
@@ -96,12 +102,18 @@ def card(p, theme="dark", cols=3, show_dates=True, title=None, milestones=False)
             s.append(f'<g transform="translate({x:.1f} {y0-14})"><rect x="0.5" y="0.5" width="{w:.1f}" height="24" rx="12" fill="{t["panel"]}" stroke="{t["line"]}"/>'
                      f'<circle cx="12" cy="12.5" r="3" fill="{t["accent"]}"/><text x="21" y="17" font-family="{FONT}" font-size="12" fill="{t["text"]}">{e(label)}</text></g>')
             x += w + 8
-    s.append(f'<text x="{W/2}" y="{H-22}" text-anchor="middle" font-family="{FONT}" font-size="12" fill="{t["sub"]}">app.base44.com/@{e(p["profile_slug"])}</text></svg>')
+    s.append(f'<text x="{W/2}" y="{H-22}" text-anchor="middle" font-family="{FONT}" font-size="12" fill="{t["sub"]}">app.base44.com/@{e(p["profile_slug"])}</text>')
+    if theme.startswith("vcc-"):
+        s.append(f'<text x="{W-pad}" y="{H-22}" text-anchor="end" font-family="{FONT}" font-size="11" font-weight="700" letter-spacing="1.5" fill="{t["accent"]}">VCC-003</text>')
+    s.append('</svg>')
     return "\n".join(s)
 
 def main():
     ap = argparse.ArgumentParser(description="Make a GitHub profile badge card from a public Base44 profile.")
     ap.add_argument("profile", help="Base44 profile URL, e.g. https://app.base44.com/@yourname")
+    ap.add_argument("--version", action="version", version="VCC Badges " + VERSION)
+    ap.add_argument("--style", choices=["vcc", "classic"], default="vcc", help="vcc (default) or the original classic colours")
+    ap.add_argument("--from-json", metavar="FILE", help="read a saved profile JSON instead of the network (for testing)")
     ap.add_argument("--theme", choices=["dark", "light", "both"], help="card colours (asked if omitted)")
     ap.add_argument("--columns", type=int, choices=[2, 3, 4], help="badges per row (asked if omitted)")
     ap.add_argument("--milestones", action="store_true", help="add a row of profile milestones (Year One, streaks...)")
@@ -112,19 +124,25 @@ def main():
     ask = lambda q, opts, d: (input(f"{q} {opts} [{d}]: ").strip() or d) if sys.stdin.isatty() else d
     theme = a.theme or ask("Theme?", "dark/light/both", "both")
     cols = a.columns or int(ask("Badges per row?", "2/3/4", "3"))
-    slug = slug_from(a.profile); p = fetch(slug)
+    slug = slug_from(a.profile)
+    if a.from_json:
+        with open(a.from_json, encoding="utf-8") as fh: p = json.load(fh)
+    else:
+        p = fetch(slug)
     import os; os.makedirs(a.out, exist_ok=True)
     files = {}
     for th in (["dark", "light"] if theme == "both" else [theme]):
         fn = f"base44-badges-{th}.svg" if theme == "both" else "base44-badges.svg"
-        open(os.path.join(a.out, fn), "w").write(card(p, th, cols, not a.no_dates, title=a.name, milestones=a.milestones)); files[th] = fn
+        key = th if a.style == "classic" else "vcc-" + th
+        with open(os.path.join(a.out, fn), "w", encoding="utf-8") as f: f.write(card(p, key, cols, not a.no_dates, title=a.name, milestones=a.milestones))
+        files[th] = fn
     url = f"https://app.base44.com/@{slug}"; alt = f"Base44 badges earned by {a.name or p.get('display_name') or slug}"
     if theme == "both":
         img = (f'<a href="{url}"><picture><source media="(prefers-color-scheme: dark)" srcset="{files["dark"]}">'
                f'<source media="(prefers-color-scheme: light)" srcset="{files["light"]}"><img src="{files["dark"]}" alt="{alt}" width="720"></picture></a>')
     else:
         img = f'<a href="{url}"><img src="{files[theme]}" alt="{alt}" width="720"></a>'
-    open(os.path.join(a.out, "README-snippet.md"), "w").write(f'<div align="center">\n\n{img}\n\n</div>\n')
+    open(os.path.join(a.out, "README-snippet.md"), "w", encoding="utf-8").write(f'<div align="center">\n\n{img}\n\n</div>\n')
     print(f"@{slug}: {len(p.get('badges') or [])} badges -> {', '.join(files.values())}, README-snippet.md")
     print("Copy the SVG file(s) into your profile repository next to README.md, then paste README-snippet.md where you want the card.")
 

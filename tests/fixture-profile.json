@@ -1,0 +1,12 @@
+{
+  "display_name": "Demo Maker",
+  "profile_slug": "demo",
+  "reputation_summary": {"current_tier": 2, "current_tier_name": "Builder"},
+  "badges": [
+    {"key": "maker_dna", "title": "Maker DNA", "identity": "Builds things and keeps building them.", "claimed_at": "2026-10-05T23:09:34.187000+00:00", "limited_edition_until": null},
+    {"key": "ai_native", "title": "AI Native", "identity": "Thinks with models, ships with them.", "claimed_at": "2026-11-01T10:00:00+00:00", "limited_edition_until": null},
+    {"key": "spooky_builder", "title": "Spooky Builder", "identity": "Shipped something during the October event.", "claimed_at": "2026-10-31T18:00:00+00:00", "limited_edition_until": "2026-11-01T00:00:00+00:00"},
+    {"key": "not_a_known_key", "title": "Mystery Badge With A Long Title", "identity": "Unknown keys get the default hexagon icon.", "claimed_at": null, "limited_edition_until": null}
+  ],
+  "journey": [{"title": "Year One"}, {"title": "Streak Legend"}, {"title": "AI Workhorse"}]
+}
