@@ -19,9 +19,9 @@ UA = "Mozilla/5.0 (compatible; vcc-base44-badges/" + VERSION + "; +https://githu
 THEMES = {
     "dark":  dict(bg="#121212", panel="#1A1A1A", line="#3A3A3A", text="#F2F2F2", sub="#A3A3A3", accent="#FF6A00", tierbg="#1F3A28", tierline="#568F63", tiertext="#CDE8D3", ltd="#C084FC"),
     "light": dict(bg="#FFFFFF", panel="#F6F6F4", line="#D6D3CE", text="#1A1A1A", sub="#5C5C5C", accent="#E05A00", tierbg="#E6F2E9", tierline="#3F7A4E", tiertext="#1F4A2B", ltd="#7E22CE"),
-    # VCC style: the VCC hub palette. Ground #0B1015, VCC green, amber kept for limited editions.
-    "vcc-dark":  dict(bg="#0B1015", panel="#131A21", line="#2C3A46", text="#E9EFF5", sub="#A9B6C2", accent="#4ADE80", tierbg="#123322", tierline="#2C8A55", tiertext="#D7EEDF", ltd="#F5A524"),
-    "vcc-light": dict(bg="#F6FAF7", panel="#FFFFFF", line="#C9D6CE", text="#0B1015", sub="#3D4751", accent="#15803D", tierbg="#D7EEDF", tierline="#4FAF74", tiertext="#123322", ltd="#8A4B00"),
+    # VCC style: the VCC house palette (the hub's own tokens). Green accent, gold for the catalog number and limited editions.
+    "vcc-dark":  dict(bg="#0B1015", panel="#0F161D", line="#2B3A48", text="#E9EFF5", sub="#9AA9B7", accent="#4ADE80", tierbg="#123322", tierline="#2C8A55", tiertext="#D7EEDF", ltd="#F5A524", cat="#F5A524"),
+    "vcc-light": dict(bg="#F3F5F8", panel="#FFFFFF", line="#C9D3DD", text="#121B24", sub="#52606D", accent="#15803D", tierbg="#D7EEDF", tierline="#4FAF74", tiertext="#123322", ltd="#A15C00", cat="#A15C00"),
 }
 
 # Line icons on a 24x24 grid, drawn with the accent colour. Unknown badges get the hexagon.
@@ -104,7 +104,7 @@ def card(p, theme="dark", cols=3, show_dates=True, title=None, milestones=False)
             x += w + 8
     s.append(f'<text x="{W/2}" y="{H-22}" text-anchor="middle" font-family="{FONT}" font-size="12" fill="{t["sub"]}">app.base44.com/@{e(p["profile_slug"])}</text>')
     if theme.startswith("vcc-"):
-        s.append(f'<text x="{W-pad}" y="{H-22}" text-anchor="end" font-family="{FONT}" font-size="11" font-weight="700" letter-spacing="1.5" fill="{t["accent"]}">VCC-003</text>')
+        s.append(f'<text x="{W-pad}" y="{H-22}" text-anchor="end" font-family="{FONT}" font-size="11" font-weight="700" letter-spacing="1.5" fill="{t["cat"]}">VCC-003</text>')
     s.append('</svg>')
     return "\n".join(s)
 
