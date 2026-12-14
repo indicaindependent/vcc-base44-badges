@@ -1,0 +1,61 @@
+ ÛÛป   ÛÛป ÛÛÛÛÛÛป ÛÛÛÛÛÛป        ฐฑฒ  OPEN SOURCE . OPEN MINDS  ฒฑฐ
+ ÛÛบ   ÛÛบÛÛษออออผÛÛษออออผ
+ ÛÛบ   ÛÛบÛÛบ     ÛÛบ             VCC on discord presents
+ ศÛÛป ÛÛษผÛÛบ     ÛÛบ
+  ศÛÛÛÛษผ ศÛÛÛÛÛÛปศÛÛÛÛÛÛป        VCC-003 / VCC BADGES 2.0.0
+   ศอออผ   ศอออออผ ศอออออผ        Earn it. Show it.
+ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ
+ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ
+RELEASE ..... VCC-003 / VCC Badges 2.0.0 / released 2026-12-14 ET.
+              Your Base44 badges, on your GitHub profile.
+              One Python file (any OS with Python 3) and a web page (any
+              current browser). Licence MIT.
+              Source: github.com/indicaindependent/vcc-base44-badges, tag
+              v2.0.0, commit fc6353f29938fbf65677
+              f95bca378608653b261c
+              Source-only release: nothing is compiled or packed.
+              Forked from base44-github-badges 1.0 (2026-12-06), same author.
+ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ
+PURPOSE ..... For Base44 builders who want their badges where people look.
+              Paste your profile link and get a card that follows GitHub's
+              dark or light theme, plus the snippet for your profile README.
+              New in 2.0.0: the VCC style (the old look stays as classic), a
+              web generator that runs in your browser with no login, and
+              tests that prove the web page and the command line draw the
+              same card.
+              Limitation: it reads the address Base44's own profile page
+              uses. It isn't a documented API and could change.
+ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ
+VERIFY ...... b44badges.py  10,877 bytes
+              9e20be6b94176e5a1d785fb1bd0b188678e05473d34009229de621cc9a4a8da7
+              Manifest: SHA256SUMS.txt in release/2.0.0 and on the release
+              page. UNSIGNED. A matching hash proves the file is the one
+              published, not that the publisher is trustworthy.
+              Check: sha256sum b44badges.py (Linux), shasum -a 256 (macOS),
+              certutil -hashfile b44badges.py SHA256 (Windows).
+ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ
+INSTALL ..... Needs: Python 3, or a browser for the web page.
+              Install: download b44badges.py. Nothing else.
+              Run: python3 b44badges.py https://app.base44.com/@yourname
+              Web: indicaindependent.github.io/vcc-base44-badges
+              Upgrade: replace the file. Remove: delete it. Nothing stays
+              behind except the cards you made.
+              Untested: Python 3.8 and 3.9.
+ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ
+CLAIMS ...... Tests pass on Linux, macOS and Windows with Python 3.10 and
+              3.13 (GitHub Actions). The web page drew a live card on
+              2026-12-14. Text in cards is escaped. Full table: CLAIMS.md.
+              Not included: a scheduled refresh. Make the card again after
+              you earn a badge.
+ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ
+SECURITY .... Report privately: the repository's Security tab, "Report a
+              vulnerability". No login, no token, no telemetry. Network: one
+              read of your public Base44 profile per card, nothing else. The
+              web page runs in your browser and stores nothing. Not made by,
+              endorsed by or affiliated with Base44 or Wix.
+ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ
+THANKS ...... Python and its standard library. And every builder who earned
+              a badge and wanted somewhere to put it.
+ออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ
+                       no gatekeeping . no course to buy
+                              VCC // ship it again
