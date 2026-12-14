@@ -18,7 +18,7 @@ class ParityTests(unittest.TestCase):
             for cols in (2, 3, 4):
                 for dates, ms in ((True, True), (False, False)):
                     js = subprocess.run(["node", os.path.join(HERE, "parity.js"), FIX, theme, str(cols), "1" if dates else "0", "1" if ms else "0"],
-                                        capture_output=True, text=True, check=True).stdout
+                                        capture_output=True, text=True, encoding="utf-8", check=True).stdout
                     py = b.card(p, theme, cols, dates, milestones=ms)
                     self.assertEqual(norm(js), norm(py), f"{theme} cols={cols} dates={dates} milestones={ms}")
 
